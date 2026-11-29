@@ -11,7 +11,7 @@
     "isDynamicEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-DfXjp1n7.js",
+    "file": "assets/app-U5kEKZn0.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -20,15 +20,8 @@
       "_index-DkgChCA8.js"
     ],
     "css": [
-      "assets/app-DTT2S780.css"
-    ],
-    "assets": [
-      "assets/barcode_scanner_bg-B_yATum3.wasm"
+      "assets/app-B83HSVcZ.css"
     ]
-  },
-  "resources/js/wasm/barcode_scanner_bg.wasm": {
-    "file": "assets/barcode_scanner_bg-B_yATum3.wasm",
-    "src": "resources/js/wasm/barcode_scanner_bg.wasm"
   },
   "resources/sass/app.scss": {
     "file": "assets/app-CImoKfD8.css",

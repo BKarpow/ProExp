@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             '8570176831:AAFPx1F-2zhWhChbzPC12uZOJaNHcYmZ2wk'
         ]);
         $middleware->web(append: [
-            // CheckTelegramBinding::class,
+            CheckTelegramBinding::class,
             MetaUserDataMiddleware::class
         ]);
         $middleware->alias([
