@@ -51,6 +51,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'blocked_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -224,5 +225,11 @@ class User extends Authenticatable
     public function meta()
     {
         return $this->hasOne(UserMetaData::class, 'user_id', 'id');
+    }
+
+    public function isBlocked(): bool
+    {
+        // Якщо blocked_at не NULL і час менший або дорівнює поточному, вважається заблокованим
+        return $this->blocked_at && $this->blocked_at <= now();
     }
 }

@@ -13,11 +13,17 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin.index');
     Route::get('/run-migrate', [AdminController::class, 'runMigrate'])->name('admin.runMigrate');
     Route::get('/user/', [AdminUserController::class, 'index'])->name('admin.user.index');
-    Route::post('/user/clear/cache', [AdminUserController::class, 'clearCache'])->name('admin.user.clearCache');
+    Route::post('/user/clear/cache', [AdminUserController::class, 'clearCache'])
+    ->name('admin.user.clearCache');
 
     Route::get('/mail/test', [AdminController::class, 'sendTestMail'])->name('admin.mail.test');
     Route::get('/mail/telegram/test', [AdminController::class, 'sendTestTelegramExps'])
     ->name('admin.mail.telegram.test');
+
+    Route::post('/{user}/block',   [AdminUserController::class, 'block'])
+    ->name('admin.user.block');
+    Route::post('/{user}/unblock', [AdminUserController::class, 'unblock'])
+    ->name('admin.user.unblock');
 
     Route::get('/cache/clear', [AdminController::class, 'clearConfigCache'])->name('admin.cache.clear');
     Route::get('/optios', [AdminController::class, 'optionsPage'])->name('admin.options');

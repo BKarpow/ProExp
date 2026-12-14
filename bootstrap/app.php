@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             '8570176831:AAFPx1F-2zhWhChbzPC12uZOJaNHcYmZ2wk'
         ]);
         $middleware->web(append: [
+            \App\Http\Middleware\EnsureUserIsNotBlocked::class,
             CheckTelegramBinding::class,
             MetaUserDataMiddleware::class
         ]);
