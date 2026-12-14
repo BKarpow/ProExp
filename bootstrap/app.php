@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->validateCsrfTokens(except: [
-            '8570176831:AAFPx1F-2zhWhChbzPC12uZOJaNHcYmZ2wk'
+            '8570176831:AAELb_yapc8neJOK53N88MhfFw_PKVgUmrk'
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\EnsureUserIsNotBlocked::class,
