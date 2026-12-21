@@ -30,6 +30,9 @@ class Product extends Model
 
     public function getProductImageUrl(bool $pathAbsolute = false)
     {
+        if ($this->isFaynoMerch()) {
+            return asset('storage/fayno2.webp');
+        }
         $extensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
         $disk = Storage::disk('public');
         $directory = 'products/';
@@ -74,5 +77,22 @@ class Product extends Model
             return $this->name;
         }
         return $p->name;
+    }
+
+    public function isFaynoMerch() :bool
+    {
+        $merchList = [
+            "вигідно",
+            "файна марка",
+            "delux"
+        ];
+        $fnlower = (function_exists('mb_strtolower')) ? 'mb_strtolower' : 'strtolower';
+        $name = $fnlower($this->name);
+        foreach($merchList as $m) {
+            if (strpos($name, $fnlower($m)) !== false) {
+                return true;
+            }
+        }
+        return false;
     }
 }
