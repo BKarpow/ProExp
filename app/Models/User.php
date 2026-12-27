@@ -232,4 +232,9 @@ class User extends Authenticatable
         // Якщо blocked_at не NULL і час менший або дорівнює поточному, вважається заблокованим
         return $this->blocked_at && $this->blocked_at <= now();
     }
+
+    public function isTelegramBind()
+    {
+        return TelegramHandler::where('user_id', $this->id)->exists();
+    }
 }

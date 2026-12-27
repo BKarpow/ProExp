@@ -14,6 +14,7 @@ class AutoImageProductController extends Controller
     {
        $r = Product::pluck('barcode');
        foreach($r as $i) {
+           if ($i->isFaynoMerch()) continue;
         $this->saveBarcodeToFile($i);
        }
     }
